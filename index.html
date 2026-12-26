@@ -215,7 +215,7 @@ body{letter-spacing:-.005em}
 .car-dot{width:9px;height:9px;border-radius:50%;border:none;background:var(--line);cursor:pointer;padding:0}
 .car-dot.active{background:var(--teal);width:22px;border-radius:99px}
 .car-count{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);font-weight:600}
-.car-thumbs{display:flex;gap:8px;padding:0 14px 12px;background:var(--surface);flex-wrap:wrap}
+.car-thumbs{display:flex;gap:8px;padding:0 14px 12px;background:var(--surface);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .car-thumb{flex:0 0 64px;width:64px;height:46px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--surface2)}
 .car-thumb img{width:100%;height:100%;object-fit:contain;background:var(--surface2)}
 .car-thumb.active{border-color:var(--teal)}
@@ -343,12 +343,18 @@ img.zoomable{cursor:zoom-in}
     </div></article>
 
     <article class="proj proj-item" data-cat="plc"><video controls autoplay muted loop playsinline preload="metadata" poster="pickplace/frame-8.jpg" aria-label="Pick and Place pneumatic arm hardware running"><source src="pickplace/pick-and-place-hardware.mp4" type="video/mp4"></video>
-    <div class="gallery" style="grid-template-columns:repeat(2,1fr)">
-      <figure><img src="pickplace/code-ladder-1.jpg" alt="Ladder program in TIA Portal - cycle start and timer networks" loading="lazy"><figcaption>Ladder program in TIA Portal<span>Cycle start and timer networks</span></figcaption></figure>
-      <figure><img src="pickplace/code-ladder-2.jpg" alt="Ladder program in TIA Portal - axis output networks" loading="lazy"><figcaption>Ladder program in TIA Portal<span>Axis output networks</span></figcaption></figure>
-      <figure><img src="pickplace/code-arduino-1.jpg" alt="Arduino gripper code - pins and constants" loading="lazy"><figcaption>Arduino gripper code<span>Pins and constants</span></figcaption></figure>
-      <figure><img src="pickplace/code-arduino-2.jpg" alt="Arduino gripper code - setup and joystick reading" loading="lazy"><figcaption>Arduino gripper code<span>Setup and joystick reading</span></figcaption></figure>
-      <figure><img src="pickplace/code-arduino-3.jpg" alt="Arduino gripper code - servo angle control" loading="lazy"><figcaption>Arduino gripper code<span>Servo angle control</span></figcaption></figure>
+    <div class="carousel" data-carousel aria-label="Pick and Place program code photos">
+      <div class="car-viewport"><div class="car-track">
+        <figure class="car-slide" style="margin:0"><img src="pickplace/code-ladder-1.jpg" alt="Ladder program in TIA Portal - cycle start and timer networks" loading="lazy"><figcaption>Ladder program in TIA Portal<span>Cycle start and timer networks</span></figcaption></figure>
+        <figure class="car-slide" style="margin:0"><img src="pickplace/code-ladder-2.jpg" alt="Ladder program in TIA Portal - axis output networks" loading="lazy"><figcaption>Ladder program in TIA Portal<span>Axis output networks</span></figcaption></figure>
+        <figure class="car-slide" style="margin:0"><img src="pickplace/code-arduino-1.jpg" alt="Arduino gripper code - pins and constants" loading="lazy"><figcaption>Arduino gripper code<span>Pins and constants</span></figcaption></figure>
+        <figure class="car-slide" style="margin:0"><img src="pickplace/code-arduino-2.jpg" alt="Arduino gripper code - setup and joystick reading" loading="lazy"><figcaption>Arduino gripper code<span>Setup and joystick reading</span></figcaption></figure>
+        <figure class="car-slide" style="margin:0"><img src="pickplace/code-arduino-3.jpg" alt="Arduino gripper code - servo angle control" loading="lazy"><figcaption>Arduino gripper code<span>Servo angle control</span></figcaption></figure>
+      </div></div>
+      <button class="car-btn car-prev" type="button" aria-label="Previous photo">&#8249;</button>
+      <button class="car-btn car-next" type="button" aria-label="Next photo">&#8250;</button>
+      <div class="car-bar"><div class="car-dots"></div><span class="car-count"></span></div>
+      <div class="car-thumbs"></div>
     </div>
     <div class="proj-body"><span class="mono" style="color:var(--teal)">PLC &amp; Pneumatics — College Project, Fayoum University</span><h3>Pick &amp; Place Line — Simulation and Real Hardware</h3>
     <p>This is a college project. It has two parts: a Factory I/O simulation with two lines (blue and green products) and X/Z robots, and a real pneumatic arm. The video above shows the real arm working.</p>
